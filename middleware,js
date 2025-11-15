@@ -1,0 +1,25 @@
+// option#1
+import { NextResponse } from 'next/server'
+
+export function middleware(request) {
+  // return NextResponse.json({name: "siphan"})
+  return NextResponse.redirect(new URL('/', request.url))
+}
+ 
+export const config = {
+  matcher: '/about/:path*',
+}
+
+// option#2
+import { NextResponse } from 'next/server'
+ 
+export function middleware(request) {
+  if (request.nextUrl.pathname.startsWith('/about')) {
+    return NextResponse.redirect(new URL('/', request.url))
+  }
+ 
+  if (request.nextUrl.pathname.startsWith('/contact')) {
+    return NextResponse.rewrite(new URL('/', request.url))
+  }
+
+}
